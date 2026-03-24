@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 修改 App 名称，去 Web 化 -->
+    <string name="app_name">Qfun Script IDE</string>
+</resources>
