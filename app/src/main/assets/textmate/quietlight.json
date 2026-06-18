@@ -1,0 +1,78 @@
+{
+  "name": "QFun Clean Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FAFAFA",
+    "editor.foreground": "#383A42",
+    "editor.selectionBackground": "#E4E6ED",
+    "editor.lineHighlightBackground": "#F0F1F4",
+    "editorCursor.foreground": "#526FFF",
+    "editorWhitespace.foreground": "#D3D4D5",
+    "editorIndentGuide.background": "#E8E9ED",
+    "editorIndentGuide.activeBackground": "#A0A1A7",
+    "editorLineNumber.foreground": "#9D9D9F",
+    "editorLineNumber.activeForeground": "#383A42"
+  },
+  "tokenColors": [
+    {
+      "name": "注释 (淡雅灰)",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#A0A1A7", "fontStyle": "italic" }
+    },
+    {
+      "name": "字符串 (松石绿)",
+      "scope": ["string", "string.quoted.double.java", "string.quoted.single.java"],
+      "settings": { "foreground": "#50A14F" }
+    },
+    {
+      "name": "数字 (暖棕色)",
+      "scope": "constant.numeric",
+      "settings": { "foreground": "#986801" }
+    },
+    {
+      "name": "基础关键字 (紫晶色)",
+      "scope": ["keyword.control.java", "storage.type.primitive.java", "constant.language.java"],
+      "settings": { "foreground": "#A626A4" }
+    },
+    {
+      "name": "导入包名",
+      "scope": ["entity.name.namespace.java", "keyword.control.import.java"],
+      "settings": { "foreground": "#383A42" }
+    },
+    {
+      "name": "类名 (琥珀黄)",
+      "scope": "support.class.java",
+      "settings": { "foreground": "#C18401" }
+    },
+    {
+      "name": "普通方法 (深海蓝)",
+      "scope": "entity.name.function.java",
+      "settings": { "foreground": "#4078F2" }
+    },
+    {
+      "name": "★★ QFun 内置 API (柔和枫叶红) ★★",
+      "scope": "support.function.qfun.api",
+      "settings": { "foreground": "#E45649", "fontStyle": "bold" }
+    },
+    {
+      "name": "★★ QFun 全局变量 (静谧青) ★★",
+      "scope": "variable.language.qfun.global",
+      "settings": { "foreground": "#0184BC", "fontStyle": "italic" }
+    },
+    {
+      "name": "★★ Xposed 方法 (丁香紫) ★★",
+      "scope": "support.function.xposed",
+      "settings": { "foreground": "#B73999", "fontStyle": "italic" }
+    },
+    {
+      "name": "成员变量 (.xxx)",
+      "scope": "variable.other.member.java",
+      "settings": { "foreground": "#E45649" }
+    },
+    {
+      "name": "注解",
+      "scope": "meta.annotation.java",
+      "settings": { "foreground": "#0184BC" }
+    }
+  ]
+}

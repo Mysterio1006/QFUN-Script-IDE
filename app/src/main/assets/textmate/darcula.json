@@ -1,0 +1,78 @@
+{
+  "name": "QFun Ocean Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#282C34",
+    "editor.foreground": "#ABB2BF",
+    "editor.selectionBackground": "#3E4451",
+    "editor.lineHighlightBackground": "#2C313C",
+    "editorCursor.foreground": "#528BFF",
+    "editorWhitespace.foreground": "#3B4048",
+    "editorIndentGuide.background": "#3B4048",
+    "editorIndentGuide.activeBackground": "#636D83",
+    "editorLineNumber.foreground": "#495162",
+    "editorLineNumber.activeForeground": "#ABB2BF"
+  },
+  "tokenColors": [
+    {
+      "name": "注释 (低调柔和，不喧宾夺主)",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#5C6370", "fontStyle": "italic" }
+    },
+    {
+      "name": "字符串 (清新绿)",
+      "scope": ["string", "string.quoted.double.java", "string.quoted.single.java"],
+      "settings": { "foreground": "#98C379" }
+    },
+    {
+      "name": "数字 (淡珊瑚橘)",
+      "scope": "constant.numeric",
+      "settings": { "foreground": "#D19A66" }
+    },
+    {
+      "name": "基础关键字 (紫藤色，柔和的结构引导)",
+      "scope": ["keyword.control.java", "storage.type.primitive.java", "constant.language.java"],
+      "settings": { "foreground": "#C678DD" }
+    },
+    {
+      "name": "导入包名 (浅灰蓝)",
+      "scope": ["entity.name.namespace.java", "keyword.control.import.java"],
+      "settings": { "foreground": "#ABB2BF" }
+    },
+    {
+      "name": "类名 (秋叶黄)",
+      "scope": "support.class.java",
+      "settings": { "foreground": "#E5C07B" }
+    },
+    {
+      "name": "普通方法调用 (天际蓝)",
+      "scope": "entity.name.function.java",
+      "settings": { "foreground": "#61AFEF" }
+    },
+    {
+      "name": "★★ QFun 内置 API (柔和樱花粉，醒目但不刺眼) ★★",
+      "scope": "support.function.qfun.api",
+      "settings": { "foreground": "#E06C75", "fontStyle": "bold" }
+    },
+    {
+      "name": "★★ QFun 全局变量 (薄荷青，清新透气) ★★",
+      "scope": "variable.language.qfun.global",
+      "settings": { "foreground": "#56B6C2", "fontStyle": "italic" }
+    },
+    {
+      "name": "★★ Xposed 方法 (鸢尾紫) ★★",
+      "scope": "support.function.xposed",
+      "settings": { "foreground": "#D2A8FF", "fontStyle": "italic" }
+    },
+    {
+      "name": "成员变量 (.xxx)",
+      "scope": "variable.other.member.java",
+      "settings": { "foreground": "#E06C75" }
+    },
+    {
+      "name": "注解 (@JvmField 等)",
+      "scope": "meta.annotation.java",
+      "settings": { "foreground": "#56B6C2" }
+    }
+  ]
+}

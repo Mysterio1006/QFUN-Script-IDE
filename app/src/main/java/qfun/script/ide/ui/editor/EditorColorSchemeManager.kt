@@ -1,0 +1,165 @@
+package qfun.script.ide.ui.editor
+
+import androidx.compose.ui.graphics.Color
+import io.github.rosemoe.sora.widget.schemes.EditorColorScheme
+import kotlin.math.pow
+
+object EditorColorSchemeManager {
+
+    fun applyThemeColors(scheme: EditorColorScheme, seedColor: Color, isDark: Boolean) {
+        val (hue, chroma, _) = seedColor.toHct()
+        val adjustedChroma = chroma.coerceAtLeast(48f)
+        
+        // 1. 定义统一的缩进线颜色 (ARGB)
+        // 深色模式用深灰，浅色模式用浅灰，不带透明度以防止叠加变色
+        val guideColor = if (isDark) 0xFF505050.toInt() else 0xFFD0D0D0.toInt()
+
+        // 2. 【核心修复】将两条线设为完全一致
+        scheme.setColor(EditorColorScheme.BLOCK_LINE, guideColor)
+        scheme.setColor(EditorColorScheme.BLOCK_LINE_CURRENT, guideColor)
+
+        // 3. 应用其他动态色
+        if (isDark) {
+            applyDarkThemeColors(scheme, hue, adjustedChroma)
+        } else {
+            applyLightThemeColors(scheme, hue, adjustedChroma)
+        }
+        
+        // 4. 再次强制覆盖 (防止 applyDark/Light 方法内部逻辑干扰)
+        scheme.setColor(EditorColorScheme.BLOCK_LINE, guideColor)
+        scheme.setColor(EditorColorScheme.BLOCK_LINE_CURRENT, guideColor)
+    }
+
+    private fun applyDarkThemeColors(scheme: EditorColorScheme, hue: Float, chroma: Float) {
+        val backgroundColor = hctToAndroidColor(hue, chroma * 0.05f, 6f)
+        val surfaceColor = hctToAndroidColor(hue, chroma * 0.05f, 12f)
+        val surfaceVariant = hctToAndroidColor(hue, chroma * 0.1f, 30f)
+        
+        val textSecondary = hctToAndroidColor(hue, chroma * 0.1f, 80f)
+        val textPrimary = hctToAndroidColor(hue, chroma * 0.05f, 95f)
+        val primary = hctToAndroidColor(hue, chroma, 80f)
+
+        scheme.apply {
+            setColor(EditorColorScheme.WHOLE_BACKGROUND, backgroundColor)
+            setColor(EditorColorScheme.LINE_NUMBER_BACKGROUND, surfaceColor)
+            setColor(EditorColorScheme.LINE_DIVIDER, surfaceVariant)
+            setColor(EditorColorScheme.LINE_NUMBER, textSecondary)
+            setColor(EditorColorScheme.LINE_NUMBER_CURRENT, primary)
+            
+            setColor(EditorColorScheme.TEXT_NORMAL, textPrimary)
+            setColor(EditorColorScheme.CURRENT_LINE, adjustAlpha(surfaceVariant, 0.30f))
+            setColor(EditorColorScheme.SELECTED_TEXT_BACKGROUND, adjustAlpha(primary, 0.25f))
+            setColor(EditorColorScheme.SELECTION_INSERT, primary)
+            setColor(EditorColorScheme.SELECTION_HANDLE, primary)
+            
+            setColor(EditorColorScheme.SCROLL_BAR_THUMB, adjustAlpha(textSecondary, 0.3f))
+            setColor(EditorColorScheme.SCROLL_BAR_THUMB_PRESSED, adjustAlpha(primary, 0.5f))
+            setColor(EditorColorScheme.COMPLETION_WND_BACKGROUND, surfaceColor)
+            setColor(EditorColorScheme.COMPLETION_WND_CORNER, surfaceVariant)
+            setColor(EditorColorScheme.COMPLETION_WND_ITEM_CURRENT, adjustAlpha(primary, 0.2f))
+            setColor(EditorColorScheme.HIGHLIGHTED_DELIMITERS_FOREGROUND, primary)
+            setColor(EditorColorScheme.HIGHLIGHTED_DELIMITERS_BACKGROUND, adjustAlpha(primary, 0.15f))
+            setColor(EditorColorScheme.HIGHLIGHTED_DELIMITERS_UNDERLINE, primary)
+            setColor(EditorColorScheme.UNDERLINE, primary)
+        }
+    }
+
+    private fun applyLightThemeColors(scheme: EditorColorScheme, hue: Float, chroma: Float) {
+        val backgroundColor = hctToAndroidColor(hue, chroma * 0.05f, 98f)
+        val surfaceColor = hctToAndroidColor(hue, chroma * 0.05f, 94f)
+        val surfaceVariant = hctToAndroidColor(hue, chroma * 0.1f, 90f)
+        
+        val textSecondary = hctToAndroidColor(hue, chroma * 0.1f, 30f)
+        val textPrimary = hctToAndroidColor(hue, chroma * 0.05f, 10f)
+        val primary = hctToAndroidColor(hue, chroma, 40f)
+
+        scheme.apply {
+            setColor(EditorColorScheme.WHOLE_BACKGROUND, backgroundColor)
+            setColor(EditorColorScheme.LINE_NUMBER_BACKGROUND, surfaceColor)
+            setColor(EditorColorScheme.LINE_DIVIDER, surfaceVariant)
+            setColor(EditorColorScheme.LINE_NUMBER, textSecondary)
+            setColor(EditorColorScheme.LINE_NUMBER_CURRENT, primary)
+
+            setColor(EditorColorScheme.TEXT_NORMAL, textPrimary)
+            setColor(EditorColorScheme.CURRENT_LINE, adjustAlpha(surfaceVariant, 0.40f))
+            setColor(EditorColorScheme.SELECTED_TEXT_BACKGROUND, adjustAlpha(primary, 0.25f))
+            setColor(EditorColorScheme.SELECTION_INSERT, primary)
+            setColor(EditorColorScheme.SELECTION_HANDLE, primary)
+            
+            setColor(EditorColorScheme.SCROLL_BAR_THUMB, adjustAlpha(textSecondary, 0.3f))
+            setColor(EditorColorScheme.SCROLL_BAR_THUMB_PRESSED, adjustAlpha(primary, 0.5f))
+            setColor(EditorColorScheme.COMPLETION_WND_BACKGROUND, surfaceColor)
+            setColor(EditorColorScheme.COMPLETION_WND_CORNER, surfaceVariant)
+            setColor(EditorColorScheme.COMPLETION_WND_ITEM_CURRENT, adjustAlpha(primary, 0.15f))
+            setColor(EditorColorScheme.HIGHLIGHTED_DELIMITERS_FOREGROUND, primary)
+            setColor(EditorColorScheme.HIGHLIGHTED_DELIMITERS_BACKGROUND, adjustAlpha(primary, 0.1f))
+            setColor(EditorColorScheme.HIGHLIGHTED_DELIMITERS_UNDERLINE, primary)
+            setColor(EditorColorScheme.UNDERLINE, primary)
+        }
+    }
+
+    private fun Color.toHct(): Triple<Float, Float, Float> {
+        val r = red.toLinear()
+        val g = green.toLinear()
+        val b = blue.toLinear()
+        val x = r * 0.4124564f + g * 0.3575761f + b * 0.1804375f
+        val y = r * 0.2126729f + g * 0.7151522f + b * 0.0721750f
+        val z = r * 0.0193339f + g * 0.1191920f + b * 0.9503041f
+        val l = 116f * labF(y / 100f) - 16f
+        val a = 500f * (labF(x / 95.047f) - labF(y / 100f))
+        val bLab = 200f * (labF(y / 100f) - labF(z / 108.883f))
+        val hue = Math.toDegrees(kotlin.math.atan2(bLab.toDouble(), a.toDouble())).toFloat()
+        val hueNormalized = if (hue < 0) hue + 360f else hue
+        val chroma = kotlin.math.sqrt(a * a + bLab * bLab)
+        return Triple(hueNormalized, chroma, l)
+    }
+
+    private fun Float.toLinear(): Float {
+        return if (this <= 0.04045f) this / 12.92f
+        else ((this + 0.055f) / 1.055f).pow(2.4f)
+    }
+
+    private fun labF(t: Float): Float {
+        val delta = 6f / 29f
+        return if (t > delta * delta * delta) t.pow(1f / 3f)
+        else t / (3f * delta * delta) + 4f / 29f
+    }
+
+    private fun hctToAndroidColor(h: Float, c: Float, t: Float): Int {
+        val hRad = Math.toRadians(h.toDouble())
+        val a = (c * kotlin.math.cos(hRad)).toFloat()
+        val b = (c * kotlin.math.sin(hRad)).toFloat()
+        val fy = (t + 16f) / 116f
+        val fx = a / 500f + fy
+        val fz = fy - b / 200f
+        val x = 95.047f * labFInv(fx)
+        val y = 100f * labFInv(fy)
+        val z = 108.883f * labFInv(fz)
+        val r = (x * 3.2404542f - y * 1.5371385f - z * 0.4985314f) / 100f
+        val g = (-x * 0.9692660f + y * 1.8760108f + z * 0.0415560f) / 100f
+        val bColor = (x * 0.0556434f - y * 0.2040259f + z * 1.0572252f) / 100f
+        val red = (r.fromLinear().coerceIn(0f, 1f) * 255).toInt()
+        val green = (g.fromLinear().coerceIn(0f, 1f) * 255).toInt()
+        val blue = (bColor.fromLinear().coerceIn(0f, 1f) * 255).toInt()
+        return (255 shl 24) or (red shl 16) or (green shl 8) or blue
+    }
+
+    private fun labFInv(t: Float): Float {
+        val delta = 6f / 29f
+        return if (t > delta) t * t * t
+        else 3f * delta * delta * (t - 4f / 29f)
+    }
+
+    private fun Float.fromLinear(): Float {
+        return if (this <= 0.0031308f) this * 12.92f
+        else 1.055f * this.pow(1f / 2.4f) - 0.055f
+    }
+
+    private fun adjustAlpha(color: Int, alpha: Float): Int {
+        val a = (alpha * 255).toInt().coerceIn(0, 255)
+        val r = (color shr 16) and 0xFF
+        val g = (color shr 8) and 0xFF
+        val b = color and 0xFF
+        return (a shl 24) or (r shl 16) or (g shl 8) or b
+    }
+}

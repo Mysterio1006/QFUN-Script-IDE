@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <!-- 关键修改：将缩放比例从 0.63 改为 0.50 -->
+    <group
+        android:name="icon_content"
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.45"
+        android:scaleY="0.45">
+
+        <!-- 1. 咖啡杯主体 -->
+        <path
+            android:fillColor="#FF9800"
+            android:pathData="M85.333333 896h768v-85.333333H85.333333M853.333333 341.333333h-85.333333V213.333333h85.333333m0-85.333333H170.666667v426.666667a170.666667 170.666667 0 0 0 170.666666 170.666666h256a170.666667 170.666667 0 0 0 170.666667-170.666666v-128h85.333333a85.333333 85.333333 0 0 0 85.333334-85.333334V213.333333a85.333333 85.333333 0 0 0-85.333334-85.333333z" />
+
+        <!-- 2. 代码符号 </> -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="50"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="
+                M 360,480 L 290,550 L 360,620
+                M 664,480 L 734,550 L 664,620
+                M 440,640 L 584,460" />
+
+        <!-- 3. 蒸汽 (位置微调，使其更紧凑) -->
+        <path
+            android:strokeColor="#80FFCC80"
+            android:strokeWidth="60"
+            android:strokeLineCap="round"
+            android:pathData="M350,80 Q300,30 350,-20 M512,100 Q462,50 512,0 M674,80 Q624,30 674,-20" />
+            
+    </group>
+</vector>

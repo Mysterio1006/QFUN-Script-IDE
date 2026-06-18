@@ -1,0 +1,75 @@
+{
+  "scopeName": "source.java",
+  "name": "QFun BeanShell",
+  "patterns": [
+    {
+      "comment": "单行注释",
+      "match": "//.*",
+      "name": "comment.line.double-slash.java"
+    },
+    {
+      "comment": "多行注释",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "name": "comment.block.java"
+    },
+    {
+      "comment": "字符串 (修复断尾bug)",
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.java",
+      "patterns": [{"match": "\\\\.", "name": "constant.character.escape.java"}]
+    },
+    {
+      "comment": "单字符",
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.java",
+      "patterns": [{"match": "\\\\.", "name": "constant.character.escape.java"}]
+    },
+    {
+      "comment": "导入包名",
+      "match": "^\\s*(import)\\s+([a-zA-Z0-9_\\.]+)(\\.[\\*])?;?",
+      "captures": {
+        "1": { "name": "keyword.control.import.java" },
+        "2": { "name": "entity.name.namespace.java" },
+        "3": { "name": "entity.name.namespace.wildcard.java" }
+      }
+    },
+    {
+      "comment": "QFun 内置 API",
+      "match": "(?<![\\w])(sendMsg|sendPic|sendPtt|sendCard|sendFile|sendVideo|sendReplyMsg|recallMsg|sendPai|getAllFriend|isFriend|sendZan|getUidFromUin|getUinFromUid|getGroupList|getGroupInfo|getGroupMemberList|getMemberInfo|getProhibitList|isShutUp|shutUp|shutUpAll|kickGroup|setGroupAdmin|setGroupMemberTitle|changeMemberName|clockIn|getSkey|getRealSkey|getPskey|getPt4Token|getStweb|getGTK|getGroupRKey|getFriendRKey|getBkn|putString|putInt|putLong|putBoolean|getString|getInt|getLong|getBoolean|addItem|log|toast|qqToast|loadJava|loadJar|loadDex|registerActivity|getNowActivity)(?=\\s*\\()",
+      "name": "support.function.qfun.api"
+    },
+    {
+      "comment": "Xposed 方法",
+      "match": "(?<![\\w])(hookMethod|findAndHookMethod|findClass|callMethod|callStaticMethod|getObjectField|setIntField|setObjectField)(?=\\s*\\()",
+      "name": "support.function.xposed"
+    },
+    {
+      "comment": "普通方法调用",
+      "match": "(?<![\\w])([a-z][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "name": "entity.name.function.java"
+    },
+    {
+      "comment": "基础关键字",
+      "match": "(?<![\\w])(public|private|protected|static|final|native|synchronized|abstract|transient|volatile|class|interface|enum|extends|implements|throws|package|return|if|else|switch|case|default|break|continue|for|while|do|try|catch|finally|throw|new|assert)(?![\\w])",
+      "name": "keyword.control.java"
+    },
+    {
+      "comment": "类名 (大写开头)",
+      "match": "(?<![\\w])([A-Z][a-zA-Z0-9_]*)(?![\\w])",
+      "name": "support.class.java"
+    },
+    {
+      "comment": "数字",
+      "match": "(?<![\\w])(0[xX][0-9a-fA-F]+|[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?([fFdDlL])?)(?![\\w])",
+      "name": "constant.numeric.java"
+    },
+    {
+      "comment": "所有变量统一 (未被上面捕获的字母组合)",
+      "match": "(?<![\\w])([a-z][a-zA-Z0-9_]*)(?![\\w])",
+      "name": "variable.other.java"
+    }
+  ]
+}

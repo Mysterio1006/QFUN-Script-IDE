@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 继承原生自带的 DayNight 纯净主题 -->
+    <style name="Theme.QfunScriptIde" parent="android:Theme.DeviceDefault.DayNight">
+        <!-- 手动隐藏默认的标题栏 (相当于 NoActionBar 的效果) -->
+        <item name="android:windowNoTitle">true</item>
+        
+        <!-- 让 Window 的底层背景色完全跟随系统的深浅模式自动变化，物理断绝第一帧闪白 -->
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
